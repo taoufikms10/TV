@@ -1,0 +1,6 @@
+{
+  "name": "IPTV PRO — 4K IPTV Streaming Service",
+  "description": "Stream 28,000+ live channels and 100,000+ VOD titles in crystal-clear 4K UHD across all devices with instant activation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
