@@ -2,7 +2,7 @@ import { Lang } from './translations';
 
 export type { Lang };
 
-export const WHATSAPP_NUMBER = '34697324435';
+export const WHATSAPP_NUMBER = '212710392629';
 export const TELEGRAM_URL = 'https://t.me/iptvservr';
 
 export function buildWhatsAppUrl(message: string): string {

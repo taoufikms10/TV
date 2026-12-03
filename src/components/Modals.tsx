@@ -193,7 +193,7 @@ export const InteractiveModal: React.FC<InteractiveModalProps> = ({
               </div>
             </div>
           </div>
-          <span className="font-mono text-xs text-[#25D366]">+34 697 324 435</span>
+          <span className="font-mono text-xs text-[#25D366]">+212 710 392 629</span>
         </a>
 
         <a
