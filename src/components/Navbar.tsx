@@ -1,19 +1,24 @@
 import React, { useState } from 'react';
-import { Globe, Menu, X } from 'lucide-react';
+import { Coins, Globe, Menu, X } from 'lucide-react';
 import { buildWhatsAppUrl, Lang } from '../data/tiviData';
+import { CurrencyCode, SUPPORTED_CURRENCIES } from '../data/currencies';
 import { SUPPORTED_LANGUAGES, TRANSLATIONS } from '../data/translations';
 
 export type ModalType = null | 'installation' | 'support';
 
 interface NavbarProps {
   lang: Lang;
+  currency: CurrencyCode;
   onChangeLang: (lang: Lang) => void;
+  onChangeCurrency: (currency: CurrencyCode) => void;
   onOpenModal: (modal: ModalType) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   lang,
+  currency,
   onChangeLang,
+  onChangeCurrency,
   onOpenModal,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -114,16 +119,37 @@ export const Navbar: React.FC<NavbarProps> = ({
           </a>
         </nav>
 
-        {/* Zone 3: Language Switcher + Primary Action + Mobile Menu Trigger */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <div className="relative flex items-center rounded-lg border border-white/[0.12] bg-[#101622] px-2 sm:px-2.5 h-9 transition-colors hover:border-[#3B82F6]/50">
+        {/* Zone 3: Currency Switcher + Language Switcher + Primary Action + Mobile Menu Trigger */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div className="relative flex items-center rounded-lg border border-white/[0.12] bg-[#101622] px-1.5 sm:px-2.5 h-9 transition-colors hover:border-[#3B82F6]/50">
+            <Coins className="h-3.5 w-3.5 shrink-0 text-[#3B82F6] pointer-events-none" />
+            <select
+              id="header-currency-select"
+              aria-label="Currency"
+              value={currency}
+              onChange={(e) => onChangeCurrency(e.target.value as CurrencyCode)}
+              className="cursor-pointer bg-transparent ps-1 pe-0.5 text-xs font-semibold text-white focus:outline-none"
+            >
+              {SUPPORTED_CURRENCIES.map((item) => (
+                <option
+                  key={item.code}
+                  value={item.code}
+                  className="bg-[#101622] text-white"
+                >
+                  {item.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="relative flex items-center rounded-lg border border-white/[0.12] bg-[#101622] px-1.5 sm:px-2.5 h-9 transition-colors hover:border-[#3B82F6]/50">
             <Globe className="h-3.5 w-3.5 shrink-0 text-[#14B8A6] pointer-events-none" />
             <select
               id="header-lang-select"
               aria-label={t.footer.languageLabel}
               value={lang}
               onChange={(e) => onChangeLang(e.target.value as Lang)}
-              className="max-w-[82px] sm:max-w-none cursor-pointer bg-transparent ps-1.5 pe-1 text-xs font-medium text-white focus:outline-none"
+              className="max-w-[74px] sm:max-w-none cursor-pointer bg-transparent ps-1 pe-0.5 text-xs font-medium text-white focus:outline-none"
             >
               {SUPPORTED_LANGUAGES.map((item) => (
                 <option
@@ -141,7 +167,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             href={trialUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="whitespace-nowrap shrink-0 rounded-lg bg-[#2563EB] px-3 py-2 text-xs sm:px-4 sm:text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14B8A6]"
+            className="hidden sm:inline-flex items-center whitespace-nowrap shrink-0 rounded-lg bg-[#2563EB] px-4 h-9 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14B8A6]"
           >
             {t.nav.freeTrial}
           </a>
@@ -208,6 +234,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="flex min-h-[44px] items-center hover:text-[#3B82F6]"
             >
               {t.nav.faq}
+            </a>
+            <a
+              href={trialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 flex min-h-[44px] items-center justify-center rounded-lg bg-[#2563EB] px-4 text-sm font-semibold text-white hover:bg-[#1D4ED8] sm:hidden"
+            >
+              {t.nav.freeTrial}
             </a>
           </nav>
         </div>

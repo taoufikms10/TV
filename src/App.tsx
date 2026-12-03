@@ -24,6 +24,12 @@ import {
   TELEGRAM_URL,
 } from './data/tiviData';
 import {
+  CURRENCY_STORAGE_KEY,
+  CurrencyCode,
+  formatPrice,
+  getInitialCurrency,
+} from './data/currencies';
+import {
   detectBrowserLanguage,
   SUPPORTED_LANGUAGES,
   TRANSLATIONS,
@@ -47,6 +53,7 @@ function getInitialLang(): Lang {
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(getInitialLang);
+  const [currency, setCurrency] = useState<CurrencyCode>(getInitialCurrency);
   const [connections, setConnections] = useState<1 | 2>(1);
   const [activeModal, setActiveModal] = useState<ModalType>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -69,6 +76,13 @@ export default function App() {
     }
   };
 
+  const handleCurrencyChange = (nextCurrency: CurrencyCode) => {
+    setCurrency(nextCurrency);
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(CURRENCY_STORAGE_KEY, nextCurrency);
+    }
+  };
+
   const t = TRANSLATIONS[lang];
   const activePlans = PRICING_BY_CONNECTIONS[connections];
 
@@ -84,7 +98,9 @@ export default function App() {
     <div id="top" className="min-h-screen bg-[#080C14] text-[#F8FAFC]">
       <Navbar
         lang={lang}
+        currency={currency}
         onChangeLang={handleLanguageChange}
+        onChangeCurrency={handleCurrencyChange}
         onOpenModal={setActiveModal}
       />
 
@@ -227,7 +243,10 @@ export default function App() {
                 {
                   num: '01.',
                   title: t.howItWorks.step1Title,
-                  desc: t.howItWorks.step1Desc,
+                  desc: t.howItWorks.step1Desc.replace(
+                    /(\$15|15 \$)/g,
+                    formatPrice(15, currency)
+                  ),
                   type: 'button' as const,
                   action: t.howItWorks.step1Action,
                   onClick: () => scrollToSection('pricing'),
@@ -347,11 +366,13 @@ export default function App() {
                     ? t.pricing.periods[plan.durationMonths].savings1
                     : t.pricing.periods[plan.durationMonths].savings2;
 
+                const displayPrice = formatPrice(plan.price, currency);
+
                 const orderUrl = buildWhatsAppUrl(
                   t.whatsappMessages.orderTemplate(
                     periodInfo.label,
                     connections,
-                    plan.price
+                    displayPrice
                   )
                 );
 
@@ -381,7 +402,7 @@ export default function App() {
 
                     <div className="mt-4 flex items-baseline gap-1">
                       <span className="font-display text-4xl font-extrabold text-white tabular-nums sm:text-5xl">
-                        ${plan.price}
+                        {displayPrice}
                       </span>
                       <span className="text-sm text-[#64748B]">{periodInfo.unit}</span>
                     </div>

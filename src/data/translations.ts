@@ -182,7 +182,7 @@ export interface TranslationBundle {
   whatsappMessages: {
     freeTrial: string;
     support: string;
-    orderTemplate: (period: string, conn: number, price: number) => string;
+    orderTemplate: (period: string, conn: number, formattedPrice: string) => string;
     cardTrialTemplate: (period: string, conn: number) => string;
   };
 }
@@ -361,10 +361,10 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
     whatsappMessages: {
       freeTrial: 'Hello IPTV PRO, I would like to request a 24-hour free trial.',
       support: 'Hello IPTV PRO Support, I need assistance.',
-      orderTemplate: (period, conn, price) =>
+      orderTemplate: (period, conn, formattedPrice) =>
         `Hello IPTV PRO, I want to subscribe to the ${period} plan (${conn} ${
           conn === 1 ? 'Connection' : 'Connections'
-        }) for $${price}.`,
+        }) for ${formattedPrice}.`,
       cardTrialTemplate: (period, conn) =>
         `Hello IPTV PRO, I would like a Free Trial for the ${period} plan (${conn} ${
           conn === 1 ? 'Connection' : 'Connections'
@@ -536,8 +536,8 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
     whatsappMessages: {
       freeTrial: 'مرحباً IPTV PRO، أرغب في الحصول على تجربة مجانية لمدة 24 ساعة.',
       support: 'مرحباً دعم IPTV PRO، أحتاج إلى مساعدة.',
-      orderTemplate: (period, conn, price) =>
-        `مرحباً IPTV PRO، أريد الاشتراك في باقة ${period} (${conn} جهاز) بسعر $${price}.`,
+      orderTemplate: (period, conn, formattedPrice) =>
+        `مرحباً IPTV PRO، أريد الاشتراك في باقة ${period} (${conn} جهاز) بسعر ${formattedPrice}.`,
       cardTrialTemplate: (period, conn) =>
         `مرحباً IPTV PRO، أريد تجربة مجانية لباقة ${period} (${conn} جهاز).`,
     },
@@ -715,10 +715,10 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
     whatsappMessages: {
       freeTrial: 'Hola IPTV PRO, me gustaría solicitar una prueba gratuita de 24 horas.',
       support: 'Hola Soporte IPTV PRO, necesito ayuda.',
-      orderTemplate: (period, conn, price) =>
+      orderTemplate: (period, conn, formattedPrice) =>
         `Hola IPTV PRO, quiero suscribirme al plan de ${period} (${conn} ${
           conn === 1 ? 'Conexión' : 'Conexiones'
-        }) por $${price}.`,
+        }) por ${formattedPrice}.`,
       cardTrialTemplate: (period, conn) =>
         `Hola IPTV PRO, quiero una Prueba Gratis del plan ${period} (${conn} ${
           conn === 1 ? 'Conexión' : 'Conexiones'
@@ -898,10 +898,10 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
     whatsappMessages: {
       freeTrial: "Bonjour IPTV PRO, je souhaite demander un essai gratuit de 24 heures.",
       support: "Bonjour le support IPTV PRO, j'ai besoin d'aide.",
-      orderTemplate: (period, conn, price) =>
+      orderTemplate: (period, conn, formattedPrice) =>
         `Bonjour IPTV PRO, je souhaite souscrire au forfait ${period} (${conn} ${
           conn === 1 ? 'Connexion' : 'Connexions'
-        }) à $${price}.`,
+        }) à ${formattedPrice}.`,
       cardTrialTemplate: (period, conn) =>
         `Bonjour IPTV PRO, je souhaite un Essai Gratuit pour le forfait ${period} (${conn} ${
           conn === 1 ? 'Connexion' : 'Connexions'
@@ -1081,10 +1081,10 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
     whatsappMessages: {
       freeTrial: 'Hallo IPTV PRO, ik wil graag een gratis proefperiode van 24 uur aanvragen.',
       support: 'Hallo IPTV PRO Support, ik heb hulp nodig.',
-      orderTemplate: (period, conn, price) =>
+      orderTemplate: (period, conn, formattedPrice) =>
         `Hallo IPTV PRO, ik wil het ${period} pakket (${conn} ${
           conn === 1 ? 'Verbinding' : 'Verbindingen'
-        }) bestellen voor $${price}.`,
+        }) bestellen voor ${formattedPrice}.`,
       cardTrialTemplate: (period, conn) =>
         `Hallo IPTV PRO, ik wil graag een Gratis Proefperiode voor het ${period} pakket (${conn} ${
           conn === 1 ? 'Verbinding' : 'Verbindingen'
@@ -1264,10 +1264,10 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
     whatsappMessages: {
       freeTrial: 'Hallo IPTV PRO, ich möchte einen kostenlosen 24-Stunden-Test anfordern.',
       support: 'Hallo IPTV PRO Support, ich brauche Hilfe.',
-      orderTemplate: (period, conn, price) =>
+      orderTemplate: (period, conn, formattedPrice) =>
         `Hallo IPTV PRO, ich möchte das ${period}-Paket (${conn} ${
           conn === 1 ? 'Gerät' : 'Geräte'
-        }) für $${price} bestellen.`,
+        }) für ${formattedPrice} bestellen.`,
       cardTrialTemplate: (period, conn) =>
         `Hallo IPTV PRO, ich möchte einen Gratis Test für das ${period}-Paket (${conn} ${
           conn === 1 ? 'Gerät' : 'Geräte'
@@ -1446,10 +1446,10 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
     whatsappMessages: {
       freeTrial: 'Cześć IPTV PRO, chciałbym zamówić 24-godzinny darmowy test.',
       support: 'Cześć wsparcie IPTV PRO, potrzebuję pomocy.',
-      orderTemplate: (period, conn, price) =>
+      orderTemplate: (period, conn, formattedPrice) =>
         `Cześć IPTV PRO, chcę wykupić pakiet ${period} (${conn} ${
           conn === 1 ? 'Połączenie' : 'Połączenia'
-        }) za $${price}.`,
+        }) za ${formattedPrice}.`,
       cardTrialTemplate: (period, conn) =>
         `Cześć IPTV PRO, proszę o Darmowy Test dla pakietu ${period} (${conn} ${
           conn === 1 ? 'Połączenie' : 'Połączenia'
@@ -1628,10 +1628,10 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
     whatsappMessages: {
       freeTrial: 'Hei IPTV PRO, jeg vil gjerne be om en 24-timers gratis prøveperiode.',
       support: 'Hei IPTV PRO Support, jeg trenger hjelp.',
-      orderTemplate: (period, conn, price) =>
+      orderTemplate: (period, conn, formattedPrice) =>
         `Hei IPTV PRO, jeg vil bestille ${period}-planen (${conn} ${
           conn === 1 ? 'Tilkobling' : 'Tilkoblinger'
-        }) for $${price}.`,
+        }) for ${formattedPrice}.`,
       cardTrialTemplate: (period, conn) =>
         `Hei IPTV PRO, jeg ønsker en Gratis Prøve for ${period}-planen (${conn} ${
           conn === 1 ? 'Tilkobling' : 'Tilkoblinger'
@@ -1811,10 +1811,10 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
     whatsappMessages: {
       freeTrial: 'Hej IPTV PRO, jag vill begära en 24-timmars gratis provperiod.',
       support: 'Hej IPTV PRO Support, jag behöver hjälp.',
-      orderTemplate: (period, conn, price) =>
+      orderTemplate: (period, conn, formattedPrice) =>
         `Hej IPTV PRO, jag vill beställa ${period}-paketet (${conn} ${
           conn === 1 ? 'Anslutning' : 'Anslutningar'
-        }) för $${price}.`,
+        }) för ${formattedPrice}.`,
       cardTrialTemplate: (period, conn) =>
         `Hej IPTV PRO, jag vill ha en Gratis Provperiod för ${period}-paketet (${conn} ${
           conn === 1 ? 'Anslutning' : 'Anslutningar'
@@ -1994,10 +1994,10 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
     whatsappMessages: {
       freeTrial: 'Hei IPTV PRO, haluaisin pyytää 24 tunnin ilmaisen kokeilujakson.',
       support: 'Hei IPTV PRO Tuki, tarvitsen apua.',
-      orderTemplate: (period, conn, price) =>
+      orderTemplate: (period, conn, formattedPrice) =>
         `Hei IPTV PRO, haluan tilata ${period} paketin (${conn} ${
           conn === 1 ? 'Laite' : 'Laitetta'
-        }) hintaan $${price}.`,
+        }) hintaan ${formattedPrice}.`,
       cardTrialTemplate: (period, conn) =>
         `Hei IPTV PRO, haluaisin ilmaisen kokeilun paketille ${period} (${conn} ${
           conn === 1 ? 'Laite' : 'Laitetta'
